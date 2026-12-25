@@ -1,4 +1,4 @@
-/// <reference path="../../typescript/hoops_web_viewer.d.ts" />
+/// <reference path="./communicator.d.ts" />
 
 class BodyMeshCreator {
     private _viewer: Communicator.WebViewer;

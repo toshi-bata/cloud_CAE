@@ -1,25 +1,25 @@
-/// <reference path="../../typescript/hoops_web_viewer.d.ts" />
+/// <reference path="./communicator.d.ts" />
 
 class ClosestLineMarkup extends Communicator.Markup.MarkupItem {
     private _viewer: Communicator.WebViewer;
     private _point1: Communicator.Point3;
     private _point2: Communicator.Point3;
-    private _line: Communicator.Markup.Shape.Line;
-    private _dimText = new Communicator.Markup.Shape.Text("", Communicator.Point2.zero());
+    private _line: Communicator.Markup.Shapes.Line;
+    private _dimText = new Communicator.Markup.Shapes.Text("", Communicator.Point2.zero());
     
     constructor(viewer: Communicator.WebViewer, point1: Communicator.Point3, point2: Communicator.Point3, text: string) {
         super();
         this._viewer = viewer;
         this._point1 = point1.copy();
         this._point2 = point2.copy();
-        this._line = new Communicator.Markup.Shape.Line();
+        this._line = new Communicator.Markup.Shapes.Line();
         this._line.setStrokeColor(new Communicator.Color(255, 0, 255));
         this._line.setStartEndcapColor(new Communicator.Color(255, 0, 255));
         this._line.setEndEndcapColor(new Communicator.Color(255, 0, 255));
         this._line.setStartEndcapSize(3);
         this._line.setEndEndcapSize(3);
-        this._line.setStartEndcapType(Communicator.Markup.Shape.EndcapType.Circle);
-        this._line.setEndEndcapType(Communicator.Markup.Shape.EndcapType.Circle);
+        this._line.setStartEndcapType(Communicator.Markup.Shapes.EndcapType.Circle);
+        this._line.setEndEndcapType(Communicator.Markup.Shapes.EndcapType.Circle);
 
         this._dimText.setText(text);
         this._dimText.setFontSize(20);

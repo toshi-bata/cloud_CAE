@@ -36,7 +36,7 @@ function createViewer(viewerMode, modelName, containerId, reverseProxy, modelDir
                     endpointUri: endpoint,
                     model: modelName,
                     rendererType: rendererType,
-                    boundingPreviewMode: "none",
+                    boundingPreviewMode: Communicator.BoundingPreviewMode.None,
                 });
             // }
             // else {
@@ -45,7 +45,7 @@ function createViewer(viewerMode, modelName, containerId, reverseProxy, modelDir
             //         endpointUri: endpoint,
             //         empty: true,
             //         rendererType: rendererType,
-            //         boundingPreviewMode: "none",
+            //         boundingPreviewMode: Communicator.BoundingPreviewMode.None,
             //     });
             // }
 

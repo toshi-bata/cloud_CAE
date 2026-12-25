@@ -5,8 +5,8 @@ https://www.youtube.com/watch?v=u2jEBdmtBO0
 
 ## Dependencies
 ### SDKs in use (version)
-- HOOPS Communicator (2024)
-- HOOPS Exchange (2024)
+- HOOPS Visualize Web, formerly HOOPS Communicator (2026.9.0)
+- HOOPS Exchange (2026.9.0)
 - Parasolid (34.1)
 - Ceetron Envition for Web (1.9.0_e2e38f7d)
 - Ceetron SAM-Eval (1.9.3_24418aef)
@@ -28,12 +28,16 @@ https://www.youtube.com/watch?v=u2jEBdmtBO0
 &emsp;&emsp;&emsp;+ Parasolid dll files (locate all files in `Parasolid SDK\base\bin`)<br>
 &emsp;&emsp;&emsp;+ Exchange dll files (locate all files in `Exchange SDK\bin\win64_v142`)<br>
 &emsp;&emsp;&emsp;+ Ceetron SAM dll files (locate all files in `Ceetron SAM SDK\thirdparty\abaqus-odb_api-2023-xxx64\lib` and `Ceetron SAM SDK\thirdparty\intelmkl.xxx-x64\lib`)<br>
-&emsp;&emsp;+ src (copy src folder from `Communicator SDK\web_viewer`)<br>
+&emsp;&emsp;+ node_modules (created by `npm install`; includes the HOOPS Visualize Web viewer)<br>
 &emsp;&emsp;+ CEW (copy src folder from `Communicator SDK\web_viewer`)<br>
 &emsp;&emsp;&emsp;+ Common (copy Common folder from `CEW SDK\Examples`)<br>
 &emsp;&emsp;+ cloud_CAE.html<br>
 &emsp;&emsp;+ HttpServer.js<br>
 &emsp;&emsp;+ package.json<br>
+
+### HOOPS Visualize Web
+The viewer is installed from npm (`@ts3d-hoops/web-viewer-monolith`, version pinned in `package.json`), so copying files from the SDK package is no longer necessary.<br>
+Run `npm run build:ts` after editing files in the `typescript` folder.
 
 ### Environment valiables
 Register the following enviroment valiables<br>
@@ -43,6 +47,7 @@ Register the following enviroment valiables<br>
 ### PsServer
 PsServer is a server side console application which is using HOOPS Exchange, Parasolid, Ceetron SAM. <br>
 \* As of now, it will works on Windows only
+`Release\PsServer.exe` in this repository was built with HOOPS Exchange 2024. Rebuild it to use the HOOPS Exchange 2026.9.0 dll files.<br>
 If you want to rebuild ProcessServer or PsServer application<br>
 1. Edit PsServer\HC_VS2019.bat according to your environment
 2. Launch the `PsServer.sln` solution with VS2019 using the above bat file

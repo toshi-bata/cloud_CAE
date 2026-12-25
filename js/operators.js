@@ -111,9 +111,9 @@ class NodeSelectOperator {
                                     enPnt = enPnt.add(stPnt);
 
                                     let markupItem = new ArrowMarkup(this._viewer, new Communicator.Color(255, 255, 0));
-                                    markupItem.setStartEndCap(Communicator.Markup.Shape.EndcapType.Arrowhead, Communicator.Markup.Shape.EndcapType.None);
+                                    markupItem.setStartEndCap(Communicator.Markup.Shapes.EndcapType.Arrowhead, Communicator.Markup.Shapes.EndcapType.None);
                                     markupItem.setPosiiton(stPnt, enPnt);
-                                    this._markupHandle.push(this._viewer.markupManager.registerMarkup(markupItem));
+                                    this._markupHandle.push(this._viewer.markupManager.registerMarkup(markupItem, this._viewer.view));
 
                                     if (!flg) {
                                         normal.scale(-1);
@@ -158,7 +158,7 @@ class NodeSelectOperator {
         this._viewer.model.setNodesHighlighted([this._viewer.model.getAbsoluteRootNode()], false);
 
         for (let handle of this._markupHandle) {
-            this._viewer.markupManager.unregisterMarkup(handle);
+            this._viewer.markupManager.unregisterMarkup(handle, this._viewer.view);
         }
         this._markupHandle.length = 0;
 
@@ -184,7 +184,7 @@ class NodeSelectOperator {
         const pointDistance = Communicator.Point2.subtract(this._ptFirst, ptCurrent).length();
         
         if (5 > pointDistance && event.getButton() == Communicator.Button.Left) {
-            this._viewer.getView().pickFromPoint(ptCurrent, this._pickConfig).then((selectionItem) => {
+            this._viewer.view.pickFromPoint(ptCurrent, this._pickConfig).then((selectionItem) => {
                 const nodeId = selectionItem.getNodeId();
                 if (null != nodeId) {
                     this.selected(selectionItem);
@@ -244,7 +244,7 @@ class NodeSelectOperator {
             
             
             for (let handle of this._markupHandle) {
-                this._viewer.markupManager.unregisterMarkup(handle);
+                this._viewer.markupManager.unregisterMarkup(handle, this._viewer.view);
             }
             this._markupHandle.length = 0;
 

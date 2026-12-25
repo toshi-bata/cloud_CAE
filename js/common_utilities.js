@@ -131,9 +131,9 @@ class ArrowMarkup extends Communicator.Markup.MarkupItem {
         this._viewer = viewer;
         this._stPnt = Communicator.Point3.zero();
         this._enPnt = Communicator.Point3.zero();
-        this._line = new Communicator.Markup.Shape.Line();
-        this._line.setStartEndcapType(Communicator.Markup.Shape.EndcapType.Circle);
-        this._line.setEndEndcapType(Communicator.Markup.Shape.EndcapType.Arrowhead);
+        this._line = new Communicator.Markup.Shapes.Line();
+        this._line.setStartEndcapType(Communicator.Markup.Shapes.EndcapType.Circle);
+        this._line.setEndEndcapType(Communicator.Markup.Shapes.EndcapType.Arrowhead);
         this._line.setStrokeWidth(2);
         this._line.setStartEndcapColor(color);
         this._line.setEndEndcapColor(color);
@@ -143,8 +143,8 @@ class ArrowMarkup extends Communicator.Markup.MarkupItem {
     }
 
     draw() {
-        const stPnt = Communicator.Point2.fromPoint3(this._viewer.getView().projectPoint(this._stPnt));
-        let enPnt = Communicator.Point2.fromPoint3(this._viewer.getView().projectPoint(this._enPnt));
+        const stPnt = Communicator.Point2.fromPoint3(this._viewer.view.projectPoint(this._stPnt));
+        let enPnt = Communicator.Point2.fromPoint3(this._viewer.view.projectPoint(this._enPnt));
 
         if (this._constantLength) {
             const p0 = new Communicator.Point2(0, 0);
@@ -156,11 +156,11 @@ class ArrowMarkup extends Communicator.Markup.MarkupItem {
             if (isNaN(diagonalLength) || diagonalLength < 1) diagonalLength = 1;
 
             const endPnt = this._stPnt.copy().add(this._enPnt.copy().scale(diagonalLength));
-            enPnt = Communicator.Point2.fromPoint3(this._viewer.getView().projectPoint(endPnt));
+            enPnt = Communicator.Point2.fromPoint3(this._viewer.view.projectPoint(endPnt));
         }
 
         this._line.set(stPnt, enPnt);
-        this._viewer.getMarkupManager().getRenderer().drawLine(this._line);
+        this._viewer.markupManager.getRenderer().drawLine(this._line);
     }
  
     hit() {
@@ -192,7 +192,7 @@ class MarkerMarkup extends Communicator.Markup.MarkupItem {
         super();
         this._viewer = viewer;
         this._point = Communicator.Point3.zero();
-        this._circle = new Communicator.Markup.Shape.Circle();
+        this._circle = new Communicator.Markup.Shapes.Circle();
         this._circle.setStrokeWidth(2);
         this._circle.setStrokeColor(color);
         this._circle.setFillColor(color);
@@ -200,9 +200,9 @@ class MarkerMarkup extends Communicator.Markup.MarkupItem {
     }
 
     draw() {
-        const point = Communicator.Point2.fromPoint3(this._viewer.getView().projectPoint(this._point));
+        const point = Communicator.Point2.fromPoint3(this._viewer.view.projectPoint(this._point));
         this._circle.setCenter(point);
-        this._viewer.getMarkupManager().getRenderer().drawCircle(this._circle);
+        this._viewer.markupManager.getRenderer().drawCircle(this._circle);
     }
  
     hit() {

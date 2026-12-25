@@ -3,11 +3,16 @@
   "version": "0.0.0",
   "private": true,
   "scripts": {
-    "start": "node ./HttpServer.js"
+    "start": "node ./HttpServer.js",
+    "build:ts": "tsc -p typescript/tsconfig.json"
   },
 
   "dependencies": {
+    "@ts3d-hoops/web-viewer-monolith": "2026.9.0",
     "connect":              "",
     "serve-static":         ""
+  },
+  "devDependencies": {
+    "typescript": "^5.0.0"
   }
 }

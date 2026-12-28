@@ -1,4 +1,4 @@
-SET HEXCHANGE_INSTALL_DIR=C:\SDK\Exchange_Publish\HOOPS_Exchange_Publish_2024
+SET HEXCHANGE_INSTALL_DIR=C:\SDK\Exchange_Publish\HOOPS_Exchange_Publish_2026.9.0
 SET PARASOLID_INSTALL_DIR=C:\SDK\Parasolid\v34.1\kernel
 SET LIBMICRO_INSTALL_DIR=C:\SDK\libmicrohttpd\libmicrohttpd-1.0.0-w32-bin
 SET SAM_INSTALL_DIR=C:\SDK\Ceetron\SAM\CeetronSAM-Eval_1.9.3_24418aef

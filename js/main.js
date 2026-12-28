@@ -427,7 +427,7 @@ class Main {
                                     let pnt1 = new Communicator.Point3(results[2], results[3], results[4]);
                                     let pnt2 = new Communicator.Point3(results[5], results[6], results[7]);
                                     let closestMarkup = new ClosestLineMarkup(this._viewer, pnt1, pnt2, String(results[1].toFixed(2)));
-                                    var markupHandle = this._viewer.markupManager.registerMarkup(closestMarkup);
+                                    var markupHandle = this._viewer.markupManager.registerMarkup(closestMarkup, this._viewer.view);
                                     this._closestMarkup = markupHandle;
                                 }
                             }
@@ -439,7 +439,7 @@ class Main {
 
                                 this._tempMeshIdsArr.length = 0;
                                 const root = this._viewer.model.getAbsoluteRootNode();
-                                this._tempNode = this._viewer.model.createNode(root);
+                                this._tempNode = this._viewer.model.createNode(root, "");
 
                                 let currentId = 0;
                                 for (let i = 0; i < count; i++) {
@@ -521,7 +521,7 @@ class Main {
                                     
                                     this._tempMeshIdsArr.length = 0;
                                     const root = this._viewer.model.getAbsoluteRootNode();
-                                    this._tempNode = this._viewer.model.createNode(root);
+                                    this._tempNode = this._viewer.model.createNode(root, "");
                                     this._bodyMeshCreator.addMesh(arr, null, null, this._tempNode).then((body) => {
                                         // Get mesh ID of collision bodies
                                         if (null != body.meshInstanceData) {
@@ -2353,7 +2353,7 @@ class Main {
         }
 
         if (null != this._closestMarkup) {
-            this._viewer.markupManager.unregisterMarkup(this._closestMarkup);
+            this._viewer.markupManager.unregisterMarkup(this._closestMarkup, this._viewer.view);
             this._closestMarkup = null;
         }
     }

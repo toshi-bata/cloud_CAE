@@ -12,15 +12,11 @@
         <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/js/bootstrap.min.js" integrity="sha384-OgVRvuATP1z7JjHLkuOU7Xw704+h835Lr+6QL9UvYjZE3Ipu6Tp75j7Bh/kR0JKI" crossorigin="anonymous"></script>
        
         <script src="https://ajax.googleapis.com/ajax/libs/jqueryui/1.12.1/jquery-ui.min.js"></script>
-        <script type="text/javascript" src="node_modules/@ts3d-hoops/web-viewer-monolith/hoops-web-viewer-monolith.iife.js"></script>
-        <script type="text/javascript" src="js/create_viewer.js"></script>
+        <script type="importmap">
+            { "imports": { "@ts3d-hoops/web-viewer-monolith": "./node_modules/@ts3d-hoops/web-viewer-monolith/hoops-web-viewer-monolith.js" } }
+        </script>
         <script type="text/javascript" src="js/general_func.js"></script>
-        <script type="text/javascript" src="js/common_utilities.js"></script>
-        <script type="text/javascript" src="js/main.js"></script>
-        <script type="text/javascript" src="js/operators.js"></script>
         <script type="text/javascript" src="js/ServerCaller.js"></script>
-        <script type="text/javascript" src="js/section_func.js"></script>
-        <script type="text/javascript" src="js/bodyMeshCreator.js"></script>
 
         <link rel="stylesheet" href="https://ajax.googleapis.com/ajax/libs/jqueryui/1.12.1/themes/smoothness/jquery-ui.css">
         <link rel="stylesheet" href="css/main.css">
@@ -33,11 +29,12 @@
         <script type="text/javascript" src="js/CEW/ParticleTraceDialog.js"></script>
 
         <!-- jsTree -->
-        <script type="text/javascript" src="js/jstree_func.js"></script>
         <script src="https://cdnjs.cloudflare.com/ajax/libs/jstree/3.2.1/jstree.min.js"></script>
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jstree/3.2.1/themes/default/style.min.css" />
 
-        <script type="text/javascript">
+        <script type="module">
+            import { Main } from "./js/main.js";
+
             function browserLanguage() {
                 try {
                     return (navigator.browserLanguage || navigator.language || navigator.userLanguage).substr(0,2)
@@ -50,6 +47,7 @@
             var cloudModeler;
             window.onload = function () {
                 cloudModeler = new Main();
+                Window.cloudModeler = cloudModeler;
 
                 let port = getURLArgument("port");
                 if (port == undefined)

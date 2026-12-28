@@ -1,5 +1,6 @@
+import * as Communicator from "@ts3d-hoops/web-viewer-monolith";
 // compute angle and rotation axis between two vectors
-function vectorsAngleDeg(point3d1, point3d2) {
+export function vectorsAngleDeg(point3d1, point3d2) {
     if (point3d1.equalsWithTolerance(point3d2, 1.0E-8)) {
         return {
             angleDeg: 0, 
@@ -125,7 +126,7 @@ function DetectPolyArc(vertices) {
     }
 }
 
-class ArrowMarkup extends Communicator.Markup.MarkupItem {
+export class ArrowMarkup extends Communicator.Markup.MarkupItem {
     constructor(viewer, color, constntLength) {
         super();
         this._viewer = viewer;

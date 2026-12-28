@@ -1,4 +1,5 @@
-var ClipFunc = function(viewer) {
+import * as Communicator from "@ts3d-hoops/web-viewer-monolith";
+export var ClipFunc = function(viewer) {
     this._viewer = viewer;
     this._cuttingSections = new Array(0);
     this._box;

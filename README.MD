@@ -51,7 +51,7 @@ PsServer is a server side console application which is using HOOPS Exchange, Par
 If you want to rebuild ProcessServer or PsServer application<br>
 1. Edit PsServer\HC_VS2022.bat according to your environment
 2. Launch the `PsServer.sln` solution with VS2022 (toolset v143) using the above bat file
-3. Keep the `VS2019` libmicrohttpd libraries and the v142 SDK packages. They can be linked with the v143 toolset
+3. The Release build uses the `VS2022\Release-dll` library of libmicrohttpd. The static library needs exactly the same compiler version as PsServer, so it can fail to link (C1047)
 4. Put `hoops_license.h` with a valid license key in `<HOOPS Solve/Access/Mesh SDK>\include\sam`. The key is compiled into PsServer.exe, so rebuild after changing it
 5. Build the console application project (Release, x64)
 

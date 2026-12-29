@@ -79,13 +79,13 @@ bool CSAMProcess::launchSolver(vis_Model* model, Vchar* outputFile)
 	if (error)
 		printf("Error: ProSolve error= %d\n", error);
 
-	/* the result file is complete once the writer is closed */
 	int writerError = vdm_WriterError(writer);
 	if (writerError)
 		printf("Error: Result writer error= %d\n", writerError);
 
-	vfx_ProSolveEnd(prosolve);
+	/* close the result file, then delete the solver */
 	vdm_WriterEnd(writer);
+	vfx_ProSolveEnd(prosolve);
 
 	return (error == 0 && writerError == 0);
 }
@@ -1084,30 +1084,13 @@ int CSAMProcess::Solve(const double loadPa, const double* loadVec, const double 
 		printf("Error: Solver failed.\n");
 	}
 
-	vis_GridFunEnd(gridfun);
 	vis_GroupEnd(groupface);
 	vis_GroupEnd(groupnode);
 
-	/* delete model heirarchy */
-	vsy_HashTableForEach(ephash, (void(*)(Vobject*))vis_EPropEnd);
-	vsy_HashTableEnd(ephash);
-	vsy_HashTableForEach(mphash, (void(*)(Vobject*))vis_MPropEnd);
-	vsy_HashTableEnd(mphash);
-	vsy_ListForEach(splist, (void(*)(Vobject*))vis_SPropEnd);
-	vsy_ListEnd(splist);
-	vsy_HashTableForEach(rchash, (void(*)(Vobject*))vis_RCaseEnd);
-	vsy_HashTableEnd(rchash);
-	vsy_HashTableForEach(lchash, (void(*)(Vobject*))vis_LCaseEnd);
-	vsy_HashTableEnd(lchash);
+	/* delete the model and all objects registered in it (connect, properties, cases) */
+	vis_ModelDelete(model);
 	vis_ModelEnd(model);
-	//////////////////////////////////////////////////////////////////////:
-
-
-	//vis_ConnectEnd(connect);
-	//PK_MEMORY_free(parts);
-
-	/* stop Parasolid engine */
-	//parasolid_Term();
+	vis_GridFunEnd(gridfun);
 
 	return iRet;
 }

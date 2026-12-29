@@ -1,10 +1,10 @@
 @ECHO OFF
 REM Copies the runtime DLLs of HOOPS Solve/Access/Mesh next to PsServer.exe.
-REM Usage: copy_sam_dlls.bat <output folder>   (SAM_INSTALL_DIR must be set, see HC_VS2019.bat)
+REM Usage: copy_sam_dlls.bat <output folder>   (SAM_INSTALL_DIR must be set, see HC_VS2022.bat)
 SETLOCAL
 FOR %%I IN ("%~1") DO SET "OUT=%%~fI"
 IF "%SAM_INSTALL_DIR%"=="" (
-    ECHO copy_sam_dlls.bat : error : SAM_INSTALL_DIR is not set. Open the solution with HC_VS2019.bat.
+    ECHO copy_sam_dlls.bat : error : SAM_INSTALL_DIR is not set. Open the solution with HC_VS2022.bat.
     EXIT /B 1
 )
 CALL :COPY "%SAM_INSTALL_DIR%\bin" "%OUT%" "HoopsSAM_*.dll" || EXIT /B 1

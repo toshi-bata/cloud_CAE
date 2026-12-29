@@ -49,10 +49,11 @@ PsServer is a server side console application which is using HOOPS Exchange, Par
 \* As of now, it will works on Windows only
 `Release\PsServer.exe` in this repository was built with HOOPS Exchange 2024. Rebuild it to use the HOOPS Exchange 2026.9.0 and HOOPS Solve/Access/Mesh 4.2.1 dll files.<br>
 If you want to rebuild ProcessServer or PsServer application<br>
-1. Edit PsServer\HC_VS2019.bat according to your environment
-2. Launch the `PsServer.sln` solution with VS2019 using the above bat file
-3. Put `hoops_license.h` with a valid license key in `<HOOPS Solve/Access/Mesh SDK>\include\sam`. The key is compiled into PsServer.exe, so rebuild after changing it
-4. Build the console application project (Release, x64)
+1. Edit PsServer\HC_VS2022.bat according to your environment
+2. Launch the `PsServer.sln` solution with VS2022 (toolset v143) using the above bat file
+3. Keep the `VS2019` libmicrohttpd libraries and the v142 SDK packages. They can be linked with the v143 toolset
+4. Put `hoops_license.h` with a valid license key in `<HOOPS Solve/Access/Mesh SDK>\include\sam`. The key is compiled into PsServer.exe, so rebuild after changing it
+5. Build the console application project (Release, x64)
 
 ### HOOPS Envision for Web - UG server
 1. Put `hoops_license.h` with a valid license key in `<Envision Web SDK>\server\UgServer`

@@ -27,7 +27,7 @@ https://www.youtube.com/watch?v=u2jEBdmtBO0
 &emsp;&emsp;&emsp;+ PsServer.exe<br>
 &emsp;&emsp;&emsp;+ Parasolid dll files (locate all files in `Parasolid SDK\base\bin`)<br>
 &emsp;&emsp;&emsp;+ Exchange dll files (locate all files in `Exchange SDK\bin\win64_v142`)<br>
-&emsp;&emsp;&emsp;+ HOOPS Solve/Access/Mesh dll files (copied by `PsServer\copy_sam_dlls.bat` after the Release build)<br>
+&emsp;&emsp;&emsp;+ libmicrohttpd-dll.dll and HOOPS Solve/Access/Mesh dll files (copied by `PsServer\copy_dlls.bat` after the Release build)<br>
 &emsp;&emsp;+ node_modules (created by `npm install`; includes the HOOPS Visualize Web viewer)<br>
 &emsp;&emsp;+ CEW<br>
 &emsp;&emsp;&emsp;+ Common (copy Common folder from `Envision Web SDK\Examples`)<br>

@@ -155,7 +155,10 @@ int CSAMProcess::PsSolidToTetMesh(const int nparts, const PK_PART_t* parts, cons
 	Vint isValid = 0;
 	vsy_LicenseIsValid(&isValid);
 	if (!isValid)
+	{
+		printf("Error: Ceetron SAM license is not valid.\n");
 		return 1;
+	}
 
 	//nparts = 0;
 	//parts = NULL;
@@ -850,8 +853,17 @@ int CSAMProcess::Solve(const double loadPa, const double* loadVec, const double 
 	const int constCnt, const PK_FACE_t* constFaces, const int loadCnt, const PK_FACE_t* loadFaces, const char *activeSession)
 {
 	Vint numel, numnp, numsrfel, numsrfnp;
+	int iRet = -1;
 
 	vsy_LicenseValidate(CEETRON_SAM_LICENSE);
+
+	Vint isValid = 0;
+	vsy_LicenseIsValid(&isValid);
+	if (!isValid)
+	{
+		printf("Error: Ceetron SAM license is not valid.\n");
+		return 1;
+	}
 
 	// Read tet mesh
 	char tetModelName[_MAX_PATH] = { "\0" };
@@ -1058,6 +1070,11 @@ int CSAMProcess::Solve(const double loadPa, const double* loadVec, const double 
 		strcat(filePath, activeSession);
 		strcat(filePath, ".op2");
 		copy_file(op2ModelName, filePath);
+		iRet = 0;
+	}
+	else
+	{
+		printf("Error: Solver failed.\n");
 	}
 
 	vis_GridFunEnd(gridfun);
@@ -1085,7 +1102,7 @@ int CSAMProcess::Solve(const double loadPa, const double* loadVec, const double 
 	/* stop Parasolid engine */
 	//parasolid_Term();
 
-	return 0;
+	return iRet;
 }
 
 #endif

@@ -779,6 +779,8 @@ int answer_to_connection(void *cls, struct MHD_Connection *connection,
 #ifndef _DEBUG
 				iRet = _pPsProcess->VolumeMesh(body, edgeLen, ACTIVE_SESSION.c_str());
 #endif
+				if (0 != iRet) return MHD_NO;
+
 				return sendResponseSuccess(connection);
 			}
 			else if (0 == strcmp(url, "/Solve"))
@@ -800,6 +802,8 @@ int answer_to_connection(void *cls, struct MHD_Connection *connection,
 #ifndef _DEBUG
 				iRet = _pPsProcess->Solve(loadN, loadVec, density, young, poisson, constCnt, constFaces, loadCnt, loadFaces, ACTIVE_SESSION.c_str());
 #endif
+				if (0 != iRet) return MHD_NO;
+
 				return sendResponseSuccess(connection);
 			}
 		}

@@ -7,9 +7,9 @@ https://www.youtube.com/watch?v=u2jEBdmtBO0
 ### SDKs in use (version)
 - HOOPS Visualize Web, formerly HOOPS Communicator (2026.9.0)
 - HOOPS Exchange (2026.9.0)
-- Parasolid (34.1)
+- Parasolid (35.1)
 - Ceetron Envition for Web (1.9.0_e2e38f7d)
-- Ceetron SAM-Eval (1.9.3_24418aef)
+- Ceetron SAM-Eval (1.10.0_82be2be2)
 - Ceetron Envision for Desktop (1.9.0_e2e38f7d)
 
 ### Third paty module

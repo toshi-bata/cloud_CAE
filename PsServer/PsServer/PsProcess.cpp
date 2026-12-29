@@ -5,11 +5,11 @@
 #include "ps_utilities.h"
 
 #ifndef _DEBUG
-#include "base/base.h"
-#include "base/vututil.h"
-#include "vis/vis.h"
-#include "vis/vismesh.h"
-#include "vfx/vfx.h"
+//#include "sam/base/base.h"
+//#include "sam/base/vututil.h"
+//#include "sam/vis/vis.h"
+//#include "sam/msh/msh.h"
+//#include "sam/vfx/vfx.h"
 #endif
 
 #define PI 3.14159265359

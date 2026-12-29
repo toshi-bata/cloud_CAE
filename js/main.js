@@ -1,4 +1,12 @@
-class Main {
+import * as Communicator from "@ts3d-hoops/web-viewer-monolith";
+import { createViewer } from "./create_viewer.js";
+import { NodeSelectOperator, entityOneClickOperator } from "./operators.js";
+import { vectorsAngleDeg } from "./common_utilities.js";
+import { BodyMeshCreator } from "./bodyMeshCreator.js";
+import { ModelTree } from "./jstree_func.js";
+import { ClipFunc } from "./section_func.js";
+import { ClosestLineMarkup } from "./markups.js";
+export class Main {
     constructor () {
         this._procServerCaller;
         this._psServerPort;

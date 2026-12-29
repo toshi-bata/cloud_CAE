@@ -1,6 +1,6 @@
-/// <reference path="./communicator.d.ts" />
+import * as Communicator from "@ts3d-hoops/web-viewer-monolith";
 
-class BodyMeshCreator {
+export class BodyMeshCreator {
     private _viewer: Communicator.WebViewer;
 
     constructor(viewer: Communicator.WebViewer) {

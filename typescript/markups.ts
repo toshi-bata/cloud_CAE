@@ -1,6 +1,6 @@
-/// <reference path="./communicator.d.ts" />
+import * as Communicator from "@ts3d-hoops/web-viewer-monolith";
 
-class ClosestLineMarkup extends Communicator.Markup.MarkupItem {
+export class ClosestLineMarkup extends Communicator.Markup.MarkupItem {
     private _viewer: Communicator.WebViewer;
     private _point1: Communicator.Point3;
     private _point2: Communicator.Point3;

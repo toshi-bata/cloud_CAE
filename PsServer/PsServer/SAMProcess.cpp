@@ -6,13 +6,13 @@
 #include "utilities.h"
 
 #ifndef _DEBUG
-#include "base/base.h"
-#include "base/vututil.h"
-#include "vis/vis.h"
-#include "vis/visdata.h"
-#include "vfx/vfx.h"
-#include "base/license.h"
-#include "CEETRON_SAM_license.h"
+#include "sam/base/base.h"
+#include "sam/base/vututil.h"
+#include "sam/vis/vis.h"
+#include "sam/vis/visdata.h"
+#include "sam/vfx/vfx.h"
+#include "sam/base/license.h"
+#include "sam/hoops_license.h"
 #endif
 
 #ifndef _DEBUG
@@ -60,17 +60,14 @@ bool CSAMProcess::launchSolver(vis_Model* model, Vchar* outputFile)
 
 	if (outputFile == nullptr)
 	{
-		outputFile = "result_model.op2";
+		outputFile = (Vchar*)"result_model.op2";
 	}
-	vfx_ProSolveSetParamc(prosolve, PROSOLVE_RESFILE, outputFile);
 
-	//vfx_ProSolveSetParami(prosolve, PROSOLVE_RESTYPE, VDM_NASTRAN_OUTPUT2);
-	//vfx_ProSolveSetParami(prosolve, PROSOLVE_NASTRANOUTPUT, 1);
-	int restype = VDM_NASTRAN_OUTPUT2;
-	vfx_ProSolveSetParami(prosolve, PROSOLVE_RESTYPE, restype);
-	if (restype == VDM_NASTRAN_OUTPUT2) {
-		vfx_ProSolveSetParami(prosolve, PROSOLVE_NASTRANOUTPUT, 1);
-	}
+	/* result writer: Nastran OP2 */
+	vdm_Writer* writer = vdm_WriterBegin();
+	vdm_WriterDef(writer, outputFile);
+	vdm_WriterSetParami(writer, WRITER_RESTYPE, VDM_NASTRAN_OUTPUT2);
+	vfx_ProSolveSetObject(prosolve, VIS_WRITER, (Vobject*)writer);
 
 	/* set model */
 	vfx_ProSolveSetObject(prosolve, VIS_MODEL, model);
@@ -79,15 +76,25 @@ bool CSAMProcess::launchSolver(vis_Model* model, Vchar* outputFile)
 	vfx_ProSolveExec(prosolve);
 
 	int error = vfx_ProSolveError(prosolve);
+	if (error)
+		printf("Error: ProSolve error= %d\n", error);
 
-	return (error == 0);
+	/* the result file is complete once the writer is closed */
+	int writerError = vdm_WriterError(writer);
+	if (writerError)
+		printf("Error: Result writer error= %d\n", writerError);
+
+	vfx_ProSolveEnd(prosolve);
+	vdm_WriterEnd(writer);
+
+	return (error == 0 && writerError == 0);
 }
 
 int CSAMProcess::PsSolidToTetMesh(const int nparts, const PK_PART_t* parts, const double edgelen, const char *activeSession)
 {
 	/* DevTools interface definitions */
-	vis_SurfMesh *surfmesh;
-	vis_TetMesh *tetmesh;
+	msh_SurfMesh *surfmesh;
+	msh_TetMesh *tetmesh;
 	vsy_IntHash *nodeih;
 	vsy_IntHash *vertexih;
 	vis_Connect *connectsrf, *connect, *connecttet;
@@ -150,7 +157,7 @@ int CSAMProcess::PsSolidToTetMesh(const int nparts, const PK_PART_t* parts, cons
 	//	return 0;
 	//}
 
-	vsy_LicenseValidate(CEETRON_SAM_LICENSE);
+	vsy_LicenseValidate(HOOPS_LICENSE);
 
 	Vint isValid = 0;
 	vsy_LicenseIsValid(&isValid);
@@ -192,8 +199,8 @@ int CSAMProcess::PsSolidToTetMesh(const int nparts, const PK_PART_t* parts, cons
 	PK_GEOM_range_vector_o_m(options);
 
 	/* initialize DevTools objects */
-	surfmesh = vis_SurfMeshBegin();
-	tetmesh = vis_TetMeshBegin();
+	surfmesh = msh_SurfMeshBegin();
+	tetmesh = msh_TetMeshBegin();
 	connect = vis_ConnectBegin();
 	vis_ConnectPre(connect, SYS_DOUBLE);
 	vertexih = vsy_IntHashBegin();
@@ -250,10 +257,10 @@ int CSAMProcess::PsSolidToTetMesh(const int nparts, const PK_PART_t* parts, cons
 				bodyType == PK_BODY_type_general_c) {
 
 				if (bodyType == PK_BODY_type_general_c) {
-					vis_SurfMeshSetParami(surfmesh, SURFMESH_NONMANIFOLD, SYS_ON);
+					msh_SurfMeshSetParami(surfmesh, SURFMESH_NONMANIFOLD, SYS_ON);
 				}
 				else {
-					vis_SurfMeshSetParami(surfmesh, SURFMESH_NONMANIFOLD, SYS_OFF);
+					msh_SurfMeshSetParami(surfmesh, SURFMESH_NONMANIFOLD, SYS_OFF);
 				}
 
 				/* create region->face map */
@@ -400,7 +407,7 @@ int CSAMProcess::PsSolidToTetMesh(const int nparts, const PK_PART_t* parts, cons
 
 				printf("number of points %d \n", point_vec->length);
 				printf("number of elements: %d \n", facet_fin->length / 3);
-				vis_SurfMeshDef(surfmesh, point_vec->length, facet_fin->length / 3);
+				msh_SurfMeshDef(surfmesh, point_vec->length, facet_fin->length / 3);
 
 
 
@@ -428,7 +435,7 @@ int CSAMProcess::PsSolidToTetMesh(const int nparts, const PK_PART_t* parts, cons
 						ref[0] = plane_sf.basis_set.ref_direction.coord[0];
 						ref[1] = plane_sf.basis_set.ref_direction.coord[1];
 						ref[2] = plane_sf.basis_set.ref_direction.coord[2];
-						vis_SurfMeshSetConic(surfmesh, conicid,
+						msh_SurfMeshSetConic(surfmesh, conicid,
 							SURFMESH_CONIC_PLANE, sense, xo, axis, ref, 0., 0.);
 					}
 					else if (sclass == PK_CLASS_cyl) {
@@ -447,7 +454,7 @@ int CSAMProcess::PsSolidToTetMesh(const int nparts, const PK_PART_t* parts, cons
 						ref[1] = cyl_sf.basis_set.ref_direction.coord[1];
 						ref[2] = cyl_sf.basis_set.ref_direction.coord[2];
 						cr = cyl_sf.radius;
-						vis_SurfMeshSetConic(surfmesh, conicid,
+						msh_SurfMeshSetConic(surfmesh, conicid,
 							SURFMESH_CONIC_CYLINDER, sense, xo, axis, ref, cr, 0.);
 					}
 					else if (sclass == PK_CLASS_cone) {
@@ -466,7 +473,7 @@ int CSAMProcess::PsSolidToTetMesh(const int nparts, const PK_PART_t* parts, cons
 						ref[1] = cone_sf.basis_set.ref_direction.coord[1];
 						ref[2] = cone_sf.basis_set.ref_direction.coord[2];
 						cr = cone_sf.semi_angle;
-						vis_SurfMeshSetConic(surfmesh, conicid,
+						msh_SurfMeshSetConic(surfmesh, conicid,
 							SURFMESH_CONIC_CONE, sense, xo, axis, ref, cr, 0.);
 					}
 					else if (sclass == PK_CLASS_sphere) {
@@ -485,7 +492,7 @@ int CSAMProcess::PsSolidToTetMesh(const int nparts, const PK_PART_t* parts, cons
 						ref[1] = sphere_sf.basis_set.ref_direction.coord[1];
 						ref[2] = sphere_sf.basis_set.ref_direction.coord[2];
 						cr = sphere_sf.radius;
-						vis_SurfMeshSetConic(surfmesh, conicid,
+						msh_SurfMeshSetConic(surfmesh, conicid,
 							SURFMESH_CONIC_SPHERE, sense, xo, axis, ref, cr, 0.);
 					}
 					else if (sclass == PK_CLASS_torus) {
@@ -505,7 +512,7 @@ int CSAMProcess::PsSolidToTetMesh(const int nparts, const PK_PART_t* parts, cons
 						ref[2] = torus_sf.basis_set.ref_direction.coord[2];
 						cr = torus_sf.minor_radius;
 						cc = torus_sf.major_radius;
-						vis_SurfMeshSetConic(surfmesh, conicid,
+						msh_SurfMeshSetConic(surfmesh, conicid,
 							SURFMESH_CONIC_TORUS, sense, xo, axis, ref, cr, cc);
 #ifdef MESH_DEBUG
 						printf("xo= %e %e %e\n", xo[0], xo[1], xo[2]);
@@ -581,12 +588,12 @@ int CSAMProcess::PsSolidToTetMesh(const int nparts, const PK_PART_t* parts, cons
 						vsy_IntHashLookup(pointvertexih, point + 1, &geovert[j]);
 						vsy_IntHashLookup(vertexih, geovert[j], &geobody);
 						if (geobody) {
-							vis_SurfMeshSetPoint(surfmesh, index, vertex[j], 1);
-							vis_SurfMeshSetPointAssoc(surfmesh, VIS_GEOVERT, index,
+							msh_SurfMeshSetPoint(surfmesh, index, vertex[j], 1);
+							msh_SurfMeshSetPointAssoc(surfmesh, VIS_GEOVERT, index,
 								geovert[j]);
 						}
 						else {
-							vis_SurfMeshSetPoint(surfmesh, index, vertex[j], 0);
+							msh_SurfMeshSetPoint(surfmesh, index, vertex[j], 0);
 						}
 					}
 					normals[j][0] = xn[0];
@@ -609,40 +616,40 @@ int CSAMProcess::PsSolidToTetMesh(const int nparts, const PK_PART_t* parts, cons
 							}
 						}
 						/* insert triangle, its associations, and normals */
-						vis_SurfMeshSetTri(surfmesh, numsrfel, ix, eflags);
-						vis_SurfMeshSetTriAssoc(surfmesh, VIS_GEOFACE, numsrfel, SYS_FACE,
+						msh_SurfMeshSetTri(surfmesh, numsrfel, ix, eflags);
+						msh_SurfMeshSetTriAssoc(surfmesh, VIS_GEOFACE, numsrfel, SYS_FACE,
 							0, geoface);
 						/////////////////////// Adding support for identification of surfaces //////////////
-						vis_SurfMeshSetTriAssoc(surfmesh, VIS_PROPID, numsrfel,
+						msh_SurfMeshSetTriAssoc(surfmesh, VIS_PROPID, numsrfel,
 							SYS_ELEM, 0, geoface);
-						vis_SurfMeshSetTriAssoc(surfmesh, VIS_MISCID1, numsrfel,
+						msh_SurfMeshSetTriAssoc(surfmesh, VIS_MISCID1, numsrfel,
 							SYS_FACE, 0, geoface);
 						///////////////////////////////////////////////////////////////////////////////////
 						vsy_IntHashLookup(bodylih, geoface, &geobodyrb);
 						vsy_IntHashLookup(bodyrih, geoface, &geobodylb);
-						vis_SurfMeshSetTriBack(surfmesh, numsrfel, geobodyrb, geobodylb);
+						msh_SurfMeshSetTriBack(surfmesh, numsrfel, geobodyrb, geobodylb);
 						if (geobodyrb) {
-							vis_SurfMeshSetTriAssoc(surfmesh, VIS_GEOBODY, numsrfel,
+							msh_SurfMeshSetTriAssoc(surfmesh, VIS_GEOBODY, numsrfel,
 								SYS_ELEM, 0, geobodyrb);
-							vis_SurfMeshSetTriAssoc(surfmesh, VIS_PROPID, numsrfel,
+							msh_SurfMeshSetTriAssoc(surfmesh, VIS_PROPID, numsrfel,
 								SYS_ELEM, 0, geobodyrb);
 						}
 						if (geobodylb) {
-							vis_SurfMeshSetTriAssoc(surfmesh, VIS_GEOBODY, numsrfel,
+							msh_SurfMeshSetTriAssoc(surfmesh, VIS_GEOBODY, numsrfel,
 								SYS_ELEM, -1, geobodylb);
-							vis_SurfMeshSetTriAssoc(surfmesh, VIS_PROPID, numsrfel,
+							msh_SurfMeshSetTriAssoc(surfmesh, VIS_PROPID, numsrfel,
 								SYS_ELEM, -1, geobodylb);
 						}
-						vis_SurfMeshSetTriNorm(surfmesh, numsrfel, normals);
+						msh_SurfMeshSetTriNorm(surfmesh, numsrfel, normals);
 						if (conicid) {
-							vis_SurfMeshSetTriConic(surfmesh, numsrfel, conicid);
+							msh_SurfMeshSetTriConic(surfmesh, numsrfel, conicid);
 						}
 						/* compute edge tangents for geometry edges */
 						for (m = 1; m <= 3; m++) {
 							if (geoedge[m - 1]) {
 
 								/* assign edge association */
-								vis_SurfMeshSetTriAssoc(surfmesh, VIS_GEOEDGE, numsrfel,
+								msh_SurfMeshSetTriAssoc(surfmesh, VIS_GEOEDGE, numsrfel,
 									SYS_EDGE, m, geoedge[m - 1]);
 
 								/* compute parameter "t" on curve */
@@ -717,7 +724,7 @@ int CSAMProcess::PsSolidToTetMesh(const int nparts, const PK_PART_t* parts, cons
 								}
 
 								/* set tangents */
-								vis_SurfMeshSetTriTang(surfmesh, numsrfel, m, tang);
+								msh_SurfMeshSetTriTang(surfmesh, numsrfel, m, tang);
 							}
 						}
 						j = 0;
@@ -736,28 +743,28 @@ int CSAMProcess::PsSolidToTetMesh(const int nparts, const PK_PART_t* parts, cons
 				// Treble edgelen = diaglen/20.;
 				//edgelen = 3.0; // Treble
 
-				vis_SurfMeshSetParamd(surfmesh, VIS_MESH_EDGELENGTH, edgelen);
-				vis_SurfMeshSetParamd(surfmesh, VIS_MESH_SPANANGLE, 45.);
+				msh_SurfMeshSetParamd(surfmesh, VIS_MESH_EDGELENGTH, edgelen);
+				msh_SurfMeshSetParamd(surfmesh, VIS_MESH_SPANANGLE, 45.);
 
 				/* generate parabolic triangles */
-				vis_SurfMeshSetParami(surfmesh, VIS_MESH_MAXI, 2);
+				msh_SurfMeshSetParami(surfmesh, VIS_MESH_MAXI, 2);
 
 				/* save SurfMesh file */
 				if (writesurfmesh) {
 					char fileName[] = "exam52pk";
-					vis_SurfMeshWrite(surfmesh, SYS_ASCII, fileName);
+					msh_SurfMeshWrite(surfmesh, SYS_ASCII, fileName);
 				}
 
 				/* generate surface mesh and write result */
 				connectsrf = vis_ConnectBegin();
 				vis_ConnectPre(connectsrf, SYS_DOUBLE);
 				printf("meshing srf\n");
-				vis_SurfMeshGenerate(surfmesh, connectsrf);
-				ierr = vis_SurfMeshError(surfmesh);
+				msh_SurfMeshGenerate(surfmesh, connectsrf);
+				ierr = msh_SurfMeshError(surfmesh);
 				if (ierr) {
 					printf("Error generating surface mesh, part= %d\n", parts[i]);
 					sprintf(filnam, "model-%d.srf", parts[i]);
-					vis_SurfMeshWrite(surfmesh, SYS_ASCII, filnam);
+					msh_SurfMeshWrite(surfmesh, SYS_ASCII, filnam);
 					vis_ConnectEnd(connectsrf);
 					continue;
 				}
@@ -776,25 +783,25 @@ int CSAMProcess::PsSolidToTetMesh(const int nparts, const PK_PART_t* parts, cons
 				tetmeshoption = 1;
 
 				/* test for no free edges */
-				vis_SurfMeshGetInteger(surfmesh, SURFMESH_NUMFREEEDGE, &nfree);
+				msh_SurfMeshGetInteger(surfmesh, SURFMESH_NUMFREEEDGE, &nfree);
 				if (nfree) {
 					tetmeshoption = 0;
 				}
 				if (tetmeshoption) {
 					connecttet = vis_ConnectBegin();
 					vis_ConnectPre(connecttet, SYS_DOUBLE);
-					vis_TetMeshConnect(tetmesh, connectsrf);
-					vis_TetMeshSetParamd(tetmesh, VIS_MESH_EDGELENGTH, edgelen);
-					vis_TetMeshSetParamd(tetmesh, VIS_MESH_GROWTHRATE, 2.);
+					msh_TetMeshConnect(tetmesh, connectsrf);
+					msh_TetMeshSetParamd(tetmesh, VIS_MESH_EDGELENGTH, edgelen);
+					msh_TetMeshSetParamd(tetmesh, VIS_MESH_GROWTHRATE, 2.);
 					/* optional write of TetMesh contents for QA
-		  vis_TetMeshWrite (tetmesh,SYS_BINARY,"model1.btet");
+		  msh_TetMeshWrite (tetmesh,SYS_BINARY,"model1.btet");
 					*/
-					vis_TetMeshGenerate(tetmesh, connecttet);
-					ierr = vis_TetMeshError(tetmesh);
+					msh_TetMeshGenerate(tetmesh, connecttet);
+					ierr = msh_TetMeshError(tetmesh);
 					if (ierr) {
 						printf("Error generating tet mesh, part= %d\n", parts[i]);
 						sprintf(filnam, "part_%d.btet", parts[i]);
-						vis_TetMeshWrite(tetmesh, SYS_BINARY, filnam);
+						msh_TetMeshWrite(tetmesh, SYS_BINARY, filnam);
 						vis_ConnectEnd(connecttet);
 						vsy_IntHashEnd(bodylih);
 						vsy_IntHashEnd(bodyrih);
@@ -841,8 +848,8 @@ int CSAMProcess::PsSolidToTetMesh(const int nparts, const PK_PART_t* parts, cons
 	}
 
 
-	vis_SurfMeshEnd(surfmesh);
-	vis_TetMeshEnd(tetmesh);
+	msh_SurfMeshEnd(surfmesh);
+	msh_TetMeshEnd(tetmesh);
 	vsy_IntHashEnd(vertexih);
 	vis_ConnectEnd(connect);
 
@@ -855,7 +862,7 @@ int CSAMProcess::Solve(const double loadPa, const double* loadVec, const double 
 	Vint numel, numnp, numsrfel, numsrfnp;
 	int iRet = -1;
 
-	vsy_LicenseValidate(CEETRON_SAM_LICENSE);
+	vsy_LicenseValidate(HOOPS_LICENSE);
 
 	Vint isValid = 0;
 	vsy_LicenseIsValid(&isValid);

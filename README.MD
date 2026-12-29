@@ -8,8 +8,8 @@ https://www.youtube.com/watch?v=u2jEBdmtBO0
 - HOOPS Visualize Web, formerly HOOPS Communicator (2026.9.0)
 - HOOPS Exchange (2026.9.0)
 - Parasolid (35.1)
-- Ceetron Envition for Web (1.9.0_e2e38f7d)
-- Ceetron SAM-Eval (1.10.0_82be2be2)
+- HOOPS Envision for Web, formerly Ceetron Envision for Web (6.4.0_b25f8829)
+- HOOPS Solve/Access/Mesh, formerly Ceetron SAM (4.2.1, Windows x86-64 v142)
 - Ceetron Envision for Desktop (1.9.0_e2e38f7d)
 
 ### Third paty module
@@ -27,10 +27,10 @@ https://www.youtube.com/watch?v=u2jEBdmtBO0
 &emsp;&emsp;&emsp;+ PsServer.exe<br>
 &emsp;&emsp;&emsp;+ Parasolid dll files (locate all files in `Parasolid SDK\base\bin`)<br>
 &emsp;&emsp;&emsp;+ Exchange dll files (locate all files in `Exchange SDK\bin\win64_v142`)<br>
-&emsp;&emsp;&emsp;+ Ceetron SAM dll files (locate all files in `Ceetron SAM SDK\thirdparty\abaqus-odb_api-2023-xxx64\lib` and `Ceetron SAM SDK\thirdparty\intelmkl.xxx-x64\lib`)<br>
+&emsp;&emsp;&emsp;+ HOOPS Solve/Access/Mesh dll files (copied by `PsServer\copy_sam_dlls.bat` after the Release build)<br>
 &emsp;&emsp;+ node_modules (created by `npm install`; includes the HOOPS Visualize Web viewer)<br>
-&emsp;&emsp;+ CEW (copy src folder from `Communicator SDK\web_viewer`)<br>
-&emsp;&emsp;&emsp;+ Common (copy Common folder from `CEW SDK\Examples`)<br>
+&emsp;&emsp;+ CEW<br>
+&emsp;&emsp;&emsp;+ Common (copy Common folder from `Envision Web SDK\Examples`)<br>
 &emsp;&emsp;+ cloud_CAE.html<br>
 &emsp;&emsp;+ HttpServer.js<br>
 &emsp;&emsp;+ package.json<br>
@@ -45,16 +45,17 @@ Register the following enviroment valiables<br>
     Name: `PS_SERVER_WORKING_DIR`   Value: C:\temp\PsServer\ (Create the folder if it doen't exist)
 
 ### PsServer
-PsServer is a server side console application which is using HOOPS Exchange, Parasolid, Ceetron SAM. <br>
+PsServer is a server side console application which is using HOOPS Exchange, Parasolid, HOOPS Solve/Access/Mesh. <br>
 \* As of now, it will works on Windows only
-`Release\PsServer.exe` in this repository was built with HOOPS Exchange 2024. Rebuild it to use the HOOPS Exchange 2026.9.0 dll files.<br>
+`Release\PsServer.exe` in this repository was built with HOOPS Exchange 2024. Rebuild it to use the HOOPS Exchange 2026.9.0 and HOOPS Solve/Access/Mesh 4.2.1 dll files.<br>
 If you want to rebuild ProcessServer or PsServer application<br>
 1. Edit PsServer\HC_VS2019.bat according to your environment
 2. Launch the `PsServer.sln` solution with VS2019 using the above bat file
-3. Build the console application project
+3. Put `hoops_license.h` with a valid license key in `<HOOPS Solve/Access/Mesh SDK>\include\sam`. The key is compiled into PsServer.exe, so rebuild after changing it
+4. Build the console application project (Release, x64)
 
-### Ceetron Envision for Web - UG server
-1. Set a valid license key in <Envision Web SDK>\server\UgServer\Main.js
+### HOOPS Envision for Web - UG server
+1. Put `hoops_license.h` with a valid license key in `<Envision Web SDK>\server\UgServer`
 2. Launch the UG server using a command prompt<br>
     `cd …\server\UgServer`<br>
     `npm install`<br>

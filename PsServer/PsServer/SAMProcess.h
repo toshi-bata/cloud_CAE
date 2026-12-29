@@ -1,7 +1,7 @@
 #pragma once
 #ifndef _DEBUG
-#include "vis/vismesh.h"
-#include "vdm/vdm.h"
+#include "sam/msh/msh.h"
+#include "sam/vdm/vdm.h"
 #include "parasolid_kernel.h"
 #include <string>
 

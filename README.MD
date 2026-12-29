@@ -27,7 +27,7 @@ https://www.youtube.com/watch?v=u2jEBdmtBO0
 &emsp;&emsp;&emsp;+ PsServer.exe<br>
 &emsp;&emsp;&emsp;+ Parasolid dll files (locate all files in `Parasolid SDK\base\bin`)<br>
 &emsp;&emsp;&emsp;+ Exchange dll files (locate all files in `Exchange SDK\bin\win64_v142`)<br>
-&emsp;&emsp;&emsp;+ HOOPS Solve/Access/Mesh dll files (copied by `PsServer\copy_sam_dlls.bat` after the Release build)<br>
+&emsp;&emsp;&emsp;+ libmicrohttpd-dll.dll and HOOPS Solve/Access/Mesh dll files (copied by `PsServer\copy_dlls.bat` after the Release build)<br>
 &emsp;&emsp;+ node_modules (created by `npm install`; includes the HOOPS Visualize Web viewer)<br>
 &emsp;&emsp;+ CEW<br>
 &emsp;&emsp;&emsp;+ Common (copy Common folder from `Envision Web SDK\Examples`)<br>
@@ -49,10 +49,11 @@ PsServer is a server side console application which is using HOOPS Exchange, Par
 \* As of now, it will works on Windows only
 `Release\PsServer.exe` in this repository was built with HOOPS Exchange 2024. Rebuild it to use the HOOPS Exchange 2026.9.0 and HOOPS Solve/Access/Mesh 4.2.1 dll files.<br>
 If you want to rebuild ProcessServer or PsServer application<br>
-1. Edit PsServer\HC_VS2019.bat according to your environment
-2. Launch the `PsServer.sln` solution with VS2019 using the above bat file
-3. Put `hoops_license.h` with a valid license key in `<HOOPS Solve/Access/Mesh SDK>\include\sam`. The key is compiled into PsServer.exe, so rebuild after changing it
-4. Build the console application project (Release, x64)
+1. Edit PsServer\HC_VS2022.bat according to your environment
+2. Launch the `PsServer.sln` solution with VS2022 (toolset v143) using the above bat file
+3. The Release build uses the `VS2022\Release-dll` library of libmicrohttpd. The static library needs exactly the same compiler version as PsServer, so it can fail to link (C1047)
+4. Put `hoops_license.h` with a valid license key in `<HOOPS Solve/Access/Mesh SDK>\include\sam`. The key is compiled into PsServer.exe, so rebuild after changing it
+5. Build the console application project (Release, x64)
 
 ### HOOPS Envision for Web - UG server
 1. Put `hoops_license.h` with a valid license key in `<Envision Web SDK>\server\UgServer`

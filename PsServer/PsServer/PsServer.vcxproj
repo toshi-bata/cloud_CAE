@@ -37,40 +37,40 @@
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
     <ConfigurationType>Application</ConfigurationType>
     <UseDebugLibraries>true</UseDebugLibraries>
-    <PlatformToolset>v142</PlatformToolset>
+    <PlatformToolset>v143</PlatformToolset>
     <CharacterSet>Unicode</CharacterSet>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
     <ConfigurationType>Application</ConfigurationType>
     <UseDebugLibraries>false</UseDebugLibraries>
-    <PlatformToolset>v142</PlatformToolset>
+    <PlatformToolset>v143</PlatformToolset>
     <WholeProgramOptimization>true</WholeProgramOptimization>
     <CharacterSet>Unicode</CharacterSet>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|Win32'" Label="Configuration">
     <ConfigurationType>Application</ConfigurationType>
     <UseDebugLibraries>false</UseDebugLibraries>
-    <PlatformToolset>v142</PlatformToolset>
+    <PlatformToolset>v143</PlatformToolset>
     <WholeProgramOptimization>true</WholeProgramOptimization>
     <CharacterSet>Unicode</CharacterSet>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
     <ConfigurationType>Application</ConfigurationType>
     <UseDebugLibraries>true</UseDebugLibraries>
-    <PlatformToolset>v142</PlatformToolset>
+    <PlatformToolset>v143</PlatformToolset>
     <CharacterSet>Unicode</CharacterSet>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
     <ConfigurationType>Application</ConfigurationType>
     <UseDebugLibraries>false</UseDebugLibraries>
-    <PlatformToolset>v142</PlatformToolset>
+    <PlatformToolset>v143</PlatformToolset>
     <WholeProgramOptimization>true</WholeProgramOptimization>
     <CharacterSet>Unicode</CharacterSet>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'" Label="Configuration">
     <ConfigurationType>Application</ConfigurationType>
     <UseDebugLibraries>false</UseDebugLibraries>
-    <PlatformToolset>v142</PlatformToolset>
+    <PlatformToolset>v143</PlatformToolset>
     <WholeProgramOptimization>true</WholeProgramOptimization>
     <CharacterSet>Unicode</CharacterSet>
   </PropertyGroup>
@@ -139,14 +139,14 @@
       <Optimization>Disabled</Optimization>
       <PreprocessorDefinitions>_DEBUG;_CONSOLE;_CRT_SECURE_NO_WARNINGS;PARASOLID_INSTALL_DIR=$(PARASOLID_INSTALL_DIR);%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <SDLCheck>false</SDLCheck>
-      <AdditionalIncludeDirectories>$(PARASOLID_INSTALL_DIR)\base64_vc14;$(LIBMICRO_INSTALL_DIR)\x86_64\VS2019\Debug-static;$(HEXCHANGE_INSTALL_DIR)/include</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(PARASOLID_INSTALL_DIR)\base64_vc14;$(LIBMICRO_INSTALL_DIR)\x86_64\VS2022\Debug-static;$(HEXCHANGE_INSTALL_DIR)/include</AdditionalIncludeDirectories>
       <AdditionalUsingDirectories>
       </AdditionalUsingDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
-      <AdditionalLibraryDirectories>$(PARASOLID_INSTALL_DIR)\base64_vc14\dll;$(LIBMICRO_INSTALL_DIR)\x86_64\VS2019\Debug-static</AdditionalLibraryDirectories>
+      <AdditionalLibraryDirectories>$(PARASOLID_INSTALL_DIR)\base64_vc14\dll;$(LIBMICRO_INSTALL_DIR)\x86_64\VS2022\Debug-static</AdditionalLibraryDirectories>
       <AdditionalDependencies>libmicrohttpd_d.lib;pskernel.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
   </ItemDefinitionGroup>
@@ -193,20 +193,20 @@
       <IntrinsicFunctions>true</IntrinsicFunctions>
       <PreprocessorDefinitions>_CRT_SECURE_NO_WARNINGS;NDEBUG;_CONSOLE;VKI_ARCH_WIN32;PARASOLID_INSTALL_DIR=$(PARASOLID_INSTALL_DIR);%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <SDLCheck>false</SDLCheck>
-      <AdditionalIncludeDirectories>$(PARASOLID_INSTALL_DIR)\base64_vc14;$(LIBMICRO_INSTALL_DIR)\x86_64\VS2019\Release-static;$(SAM_INSTALL_DIR)\include;$(HEXCHANGE_INSTALL_DIR)/include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(PARASOLID_INSTALL_DIR)\base64_vc14;$(LIBMICRO_INSTALL_DIR)\x86_64\VS2022\Release-dll;$(SAM_INSTALL_DIR)\include;$(HEXCHANGE_INSTALL_DIR)/include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
       <EnableCOMDATFolding>true</EnableCOMDATFolding>
       <OptimizeReferences>true</OptimizeReferences>
       <GenerateDebugInformation>false</GenerateDebugInformation>
-      <AdditionalLibraryDirectories>$(PARASOLID_INSTALL_DIR)\base64_vc14\dll;$(LIBMICRO_INSTALL_DIR)\x86_64\VS2019\Release-static;$(SAM_INSTALL_DIR)\lib</AdditionalLibraryDirectories>
-      <AdditionalDependencies>libmicrohttpd.lib;pskernel.lib;Shlwapi.lib;HoopsSAM_core.lib;HoopsSAM_access.lib;HoopsSAM_solve.lib;HoopsSAM_mesh.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalLibraryDirectories>$(PARASOLID_INSTALL_DIR)\base64_vc14\dll;$(LIBMICRO_INSTALL_DIR)\x86_64\VS2022\Release-dll;$(SAM_INSTALL_DIR)\lib</AdditionalLibraryDirectories>
+      <AdditionalDependencies>libmicrohttpd-dll.lib;pskernel.lib;Shlwapi.lib;HoopsSAM_core.lib;HoopsSAM_access.lib;HoopsSAM_solve.lib;HoopsSAM_mesh.lib;%(AdditionalDependencies)</AdditionalDependencies>
       <ProgramDatabaseFile>$(OutDir)$(TargetName).pdb</ProgramDatabaseFile>
     </Link>
     <PostBuildEvent>
-      <Command>call "$(ProjectDir)..\copy_sam_dlls.bat" "$(OutDir)."</Command>
-      <Message>Copying the HOOPS Solve/Access/Mesh runtime DLLs</Message>
+      <Command>call "$(ProjectDir)..\copy_dlls.bat" "$(OutDir)."</Command>
+      <Message>Copying the libmicrohttpd and HOOPS Solve/Access/Mesh runtime DLLs</Message>
     </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">
@@ -218,20 +218,20 @@
       <IntrinsicFunctions>true</IntrinsicFunctions>
       <PreprocessorDefinitions>_CRT_SECURE_NO_WARNINGS;NDEBUG;_CONSOLE;VKI_ARCH_WIN32;PARASOLID_INSTALL_DIR=$(PARASOLID_INSTALL_DIR);%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <SDLCheck>false</SDLCheck>
-      <AdditionalIncludeDirectories>$(PARASOLID_INSTALL_DIR)\base64_vc14;$(LIBMICRO_INSTALL_DIR)\x86_64\VS2019\Release-static;$(SAM_INSTALL_DIR)\include;$(HEXCHANGE_INSTALL_DIR)/include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(PARASOLID_INSTALL_DIR)\base64_vc14;$(LIBMICRO_INSTALL_DIR)\x86_64\VS2022\Release-dll;$(SAM_INSTALL_DIR)\include;$(HEXCHANGE_INSTALL_DIR)/include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
       <EnableCOMDATFolding>true</EnableCOMDATFolding>
       <OptimizeReferences>true</OptimizeReferences>
       <GenerateDebugInformation>true</GenerateDebugInformation>
-      <AdditionalLibraryDirectories>$(PARASOLID_INSTALL_DIR)\base64_vc14\dll;$(LIBMICRO_INSTALL_DIR)\x86_64\VS2019\Release-static;$(SAM_INSTALL_DIR)\lib</AdditionalLibraryDirectories>
-      <AdditionalDependencies>libmicrohttpd.lib;pskernel.lib;Shlwapi.lib;HoopsSAM_core.lib;HoopsSAM_access.lib;HoopsSAM_solve.lib;HoopsSAM_mesh.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalLibraryDirectories>$(PARASOLID_INSTALL_DIR)\base64_vc14\dll;$(LIBMICRO_INSTALL_DIR)\x86_64\VS2022\Release-dll;$(SAM_INSTALL_DIR)\lib</AdditionalLibraryDirectories>
+      <AdditionalDependencies>libmicrohttpd-dll.lib;pskernel.lib;Shlwapi.lib;HoopsSAM_core.lib;HoopsSAM_access.lib;HoopsSAM_solve.lib;HoopsSAM_mesh.lib;%(AdditionalDependencies)</AdditionalDependencies>
       <ProgramDatabaseFile>$(OutDir)$(TargetName).pdb</ProgramDatabaseFile>
     </Link>
     <PostBuildEvent>
-      <Command>call "$(ProjectDir)..\copy_sam_dlls.bat" "$(OutDir)."</Command>
-      <Message>Copying the HOOPS Solve/Access/Mesh runtime DLLs</Message>
+      <Command>call "$(ProjectDir)..\copy_dlls.bat" "$(OutDir)."</Command>
+      <Message>Copying the libmicrohttpd and HOOPS Solve/Access/Mesh runtime DLLs</Message>
     </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemGroup>
